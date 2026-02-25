@@ -1,0 +1,105 @@
+@startuml
+' Diagramme de Cas d'Utilisation - C.S.C. MUKUBA
+left to right direction
+skinparam backgroundColor #F9F9F9
+skinparam shadowing true
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EEF7FF
+  BorderColor #1D75B3
+  ArrowColor #1D75B3
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor Black
+  FontColor Black
+  Style awesome
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1D75B3
+}
+
+actor "👤 Administrateur" as Admin
+actor "💰 Caissier" as Caissier
+actor "🎓 Élève" as Eleve
+
+rectangle "💼 Système de Gestion de Paie" {
+
+  ' Cas généraux
+  usecase UC_Login as "🔐 Se connecter / Se déconnecter"
+  usecase UC_ViewProfile as "👁️ Consulter son profil"
+  usecase UC_ChangePassword as "🔒 Modifier son mot de passe"
+  usecase UC_ViewNotifs as "🔔 Consulter ses notifications"
+
+  package "🔧 Gestion des Comptes & Paramètres" {
+    usecase UC_ManageUsers as "👥 Gérer les utilisateurs"
+    usecase UC_ManageStudents as "📋 Gérer les élèves"
+    usecase UC_ImportStudents as "📁 Importer élèves (Excel)"
+    usecase UC_ManageClasses as "🏷️ Gérer classes & options"
+  }
+
+  package "💲 Gestion Financière" {
+    usecase UC_ManageFees as "💼 Gérer les frais scolaires"
+    usecase UC_RecordPayment as "🧾 Enregistrer un paiement"
+    usecase UC_TrackAllPayments as "📊 Suivre tous les paiements"
+    usecase UC_TrackCashiers as "🧮 Suivre encaissements (caissier)"
+    usecase UC_RecordDeposit as "🏦 Enregistrer un dépôt"
+    usecase UC_ViewOwnPayments as "📖 Historique d'encaissements"
+    usecase UC_ViewOwnDeposits as "📄 Historique de dépôts"
+  }
+
+  package "📑 Consultation & Reporting" {
+    usecase UC_ViewDepositHistory as "📚 Historique des dépôts"
+    usecase UC_ViewAuditLog as "🕵️ Journal d'audit"
+    usecase UC_UndoAction as "↩️ Annuler une action"
+    usecase UC_ViewFees as "📌 Frais à payer"
+    usecase UC_ViewPaymentHistory as "🧾 Historique des paiements"
+    usecase UC_PrintReceipt as "🖨️ Imprimer un reçu"
+  }
+
+  package "📬 Communication" {
+    usecase UC_SendNotifs as "📨 Envoyer des notifications"
+  }
+
+}
+
+' --- Relations : Administrateur ---
+Admin --> UC_Login
+Admin --> UC_ViewProfile
+Admin --> UC_ChangePassword
+Admin --> UC_ViewNotifs
+Admin --> UC_ManageUsers
+Admin --> UC_ManageStudents
+Admin --> UC_ManageClasses
+Admin --> UC_ManageFees
+Admin --> UC_TrackAllPayments
+Admin --> UC_TrackCashiers
+Admin --> UC_RecordDeposit
+Admin --> UC_ViewDepositHistory
+Admin --> UC_ViewAuditLog
+Admin --> UC_UndoAction
+Admin --> UC_SendNotifs
+
+' --- Relations : Caissier ---
+Caissier --> UC_Login
+Caissier --> UC_ViewProfile
+Caissier --> UC_ChangePassword
+Caissier --> UC_ViewNotifs
+Caissier --> UC_RecordPayment
+Caissier --> UC_ViewOwnPayments
+Caissier --> UC_ViewOwnDeposits
+
+' --- Relations : Élève ---
+Eleve --> UC_Login
+Eleve --> UC_ViewProfile
+Eleve --> UC_ChangePassword
+Eleve --> UC_ViewNotifs
+Eleve --> UC_ViewFees
+Eleve --> UC_ViewPaymentHistory
+
+' --- Extensions et inclusions ---
+UC_ManageStudents --> UC_ImportStudents : <<extends>>
+UC_ViewPaymentHistory --> UC_PrintReceipt : <<includes>>
+
+@enduml

@@ -1,0 +1,305 @@
+/* css/style_enhanced.css */
+
+/* --- Importation et Variables CSS --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #1e3799; /* Bleu institutionnel */
+    --primary-light-color: #4a69bd;
+    --accent-color: #f1c40f; /* Jaune d'or pour l'accent */
+    --text-color-light: #f8f9fa;
+    --text-color-dark: #343a40;
+    --bg-color: #f4f7fc; /* Fond gris très clair */
+    --card-bg-color: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Style de Base --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color-dark);
+    overflow-x: hidden;
+}
+
+#wrapper {
+    display: flex;
+}
+
+/* --- Barre Latérale (Sidebar) - Améliorée --- */
+#sidebar-wrapper {
+    width: 260px;
+    background-color: var(--primary-color);
+    min-height: 100vh;
+    transition: margin-left 0.4s ease-out;
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-heading {
+    padding: 1.5rem 1.25rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-color-light);
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-heading .role {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.list-group {
+    flex-grow: 1; /* Pousse le footer en bas */
+}
+
+.list-group-item {
+    background: transparent;
+    border: 0;
+    padding: 1rem 1.5rem;
+    color: #ced4da;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.list-group-item i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.list-group-item:hover {
+    background-color: var(--primary-light-color);
+    color: var(--text-color-light);
+    transform: translateX(5px);
+}
+
+.list-group-item.active {
+    background: var(--primary-light-color);
+    color: var(--text-color-light);
+    border-left: 5px solid var(--accent-color);
+    padding-left: calc(1.5rem - 5px);
+    font-weight: 500;
+}
+
+/* --- Profil Utilisateur dans la Sidebar --- */
+.sidebar-footer {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.sidebar-footer .user-name {
+    color: var(--text-color-light);
+    font-weight: 600;
+}
+
+.sidebar-footer .user-role {
+    color: #bdc3c7;
+    font-size: 0.8rem;
+}
+
+.sidebar-footer .btn-logout {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color-light);
+    border: none;
+    width: 100%;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+
+.sidebar-footer .btn-logout:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Contenu de la Page --- */
+#page-content-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+/* --- Barre de Navigation Supérieure (Navbar) - Minimaliste --- */
+.navbar {
+    background-color: var(--card-bg-color);
+    box-shadow: var(--shadow);
+    padding: 1rem 1.5rem;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: var(--text-color-dark);
+}
+
+#menu-toggle {
+    color: var(--primary-color);
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+}
+
+/* --- Cartes de Contenu --- */
+.card-custom {
+    background-color: var(--card-bg-color);
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Responsive --- */
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: -260px;
+}
+
+@media (max-width: 992px) {
+    #sidebar-wrapper {
+        margin-left: -260px;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+/* css/style_enhanced.css (à ajouter à la fin) */
+
+/* --- Bouton Flottant de Notification --- */
+#notification-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1050;
+    transition: transform 0.2s ease-in-out, background-color 0.2s;
+    text-decoration: none;
+}
+
+#notification-fab:hover {
+    transform: scale(1.1);
+    background-color: var(--primary-light-color);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #e74c3c; /* Rouge pour l'alerte */
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 2px solid white;
+}
+/* css/style_enhanced.css */
+
+/* --- Bouton Flottant de Notification --- */
+#notification-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1050;
+    transition: transform 0.2s ease-in-out, background-color 0.2s;
+    text-decoration: none;
+}
+
+#notification-fab:hover {
+    transform: scale(1.1);
+    background-color: var(--primary-light-color);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #e74c3c; /* Rouge pour l'alerte */
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 2px solid white;
+}
+/* css/style_enhanced.css */
+
+/* --- Bouton Flottant de Notification (Version renforcée) --- */
+#notification-fab {
+    position: fixed !important; /* Ajout de !important pour le test */
+    bottom: 30px !important;
+    right: 30px !important;
+    z-index: 1050 !important; /* Assure qu'il est au-dessus de tout */
+    
+    /* Le reste des styles ne change pas */
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease-in-out, background-color 0.2s;
+    text-decoration: none;
+}
+
+#notification-fab:hover {
+    transform: scale(1.1);
+    background-color: var(--primary-light-color);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #e74c3c;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border: 2px solid white;
+}
+}

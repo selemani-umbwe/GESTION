@@ -1,0 +1,33 @@
+@startuml
+title Système de pointage de présence par reconnaissance faciale - UP Lubumbashi
+
+' Définir les acteurs
+actor Etudiant
+actor Enseignant
+actor Technicien
+actor "Administrateur système" as Admin
+
+' Cas d'utilisation pour les utilisateurs
+Etudiant --> (Se faire reconnaître par la caméra)
+Etudiant --> (Pointer la présence)
+Etudiant --> (Vérifier l'état de présence)
+
+Enseignant --> (Se faire reconnaître par la caméra)
+Enseignant --> (Pointer la présence)
+Enseignant --> (Vérifier l'état de présence)
+
+Technicien --> (Se faire reconnaître par la caméra)
+Technicien --> (Pointer la présence)
+Technicien --> (Vérifier l'état de présence)
+
+' Cas d'utilisation administrateur
+Admin --> (Gérer la base de données faciale)
+Admin --> (Configurer le système)
+Admin --> (Générer des rapports de présence)
+
+' Liens entre les cas d'utilisation (optionnel)
+(Gérer la base de données faciale) --> (Se faire reconnaître par la caméra) : <<extend>>
+(Pointer la présence) --> (Se faire reconnaître par la caméra) : <<include>>
+(Générer des rapports de présence) --> (Vérifier l'état de présence) : <<include>>
+
+@enduml
